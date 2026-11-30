@@ -9,7 +9,8 @@ return [
     'allowed_methods' => ['*'],
 
     // Dirección del frontend autorizado.
-    'allowed_origins' => ['http://localhost:5173'],
+    'allowed_origins' => ['http://localhost:5173',
+                        'http://192.168.1.4:5173',],
 
     // No usamos patrones para permitir otros orígenes.
     'allowed_origins_patterns' => [],
