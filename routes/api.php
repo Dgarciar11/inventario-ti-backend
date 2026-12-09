@@ -1,19 +1,32 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\UserController;
+use App\Http\Middleware\EnsureAdmin;
+use App\Http\Middleware\EnsureUserIsActive;
 use Illuminate\Support\Facades\Route;
 
 // Ruta pública para iniciar sesión con LDAP.
-// No requiere token porque el usuario aún no ha entrado.
 Route::post('/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1');
 
-// Estas rutas solo funcionan si se envía un token Sanctum válido.
-Route::middleware('auth:sanctum')->group(function () {
+// Estas rutas solo funcionan con una sesión autenticada y un usuario activo.
+Route::middleware(['auth:sanctum', EnsureUserIsActive::class])->group(function () {
 
-    // Cierra la sesión eliminando el token actual.
     Route::post('/logout', [AuthController::class, 'logout']);
-
-    // Devuelve los datos del usuario autenticado.
     Route::get('/me', [AuthController::class, 'me']);
+
+    // Administración: solo usuarios con rol admin.
+    Route::middleware(EnsureAdmin::class)->group(function () {
+        Route::get('/users', [UserController::class, 'index']);
+        Route::post('/users', [UserController::class, 'store']);
+        Route::put('/users/{user}/role', [UserController::class, 'updateRole']);
+        Route::patch('/users/{user}/activate', [UserController::class, 'activate']);
+        Route::patch('/users/{user}/deactivate', [UserController::class, 'deactivate']);
+        Route::delete('/users/{user}', [UserController::class, 'destroy']);
+
+        // Búsqueda en el directorio, con límite de peticiones.
+        Route::get('/directory/users', [UserController::class, 'searchDirectory'])
+            ->middleware('throttle:30,1');
+    });
 });

@@ -5,6 +5,7 @@ namespace App\Models;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -20,20 +21,22 @@ use Laravel\Sanctum\HasApiTokens;
 ])]
 class User extends Authenticatable
 {
-    // HasApiTokens: permite crear tokens para el login.
-    // HasFactory: permite usar UserFactory para pruebas.
-    // Notifiable: permite enviar notificaciones si más adelante se necesita.
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable, SoftDeletes;
 
-    // Convierte los datos al tipo correcto al consultarlos o guardarlos.
+    // Roles permitidos en el sistema.
+    public const ROLES = ['admin', 'tecnico', 'consulta'];
+
     protected function casts(): array
     {
         return [
-            // Guarda y lee "activo/inactivo" como verdadero o falso.
             'is_active' => 'boolean',
-
-            // Guarda y lee la fecha del último inicio de sesión.
             'last_login_at' => 'datetime',
         ];
+    }
+
+    // Solo un administrador activo puede gestionar usuarios.
+    public function isAdmin(): bool
+    {
+        return $this->is_active && $this->rol === 'admin';
     }
 }
