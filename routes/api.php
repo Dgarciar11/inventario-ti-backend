@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\UserController;
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\EnsureUserIsActive;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ClientController;
 
 // Ruta pública para iniciar sesión con LDAP.
 Route::post('/login', [AuthController::class, 'login'])
@@ -15,6 +16,7 @@ Route::middleware(['auth:sanctum', EnsureUserIsActive::class])->group(function (
 
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
+    Route::get('/clients', [ClientController::class, 'index']);
 
     // Administración: solo usuarios con rol admin.
     Route::middleware(EnsureAdmin::class)->group(function () {
