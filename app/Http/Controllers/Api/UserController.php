@@ -9,15 +9,14 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rule;
 use RuntimeException;
-
 class UserController extends ApiController
 {
-    public function __construct(private LdapDirectoryService $directory)
+public function __construct(private LdapDirectoryService $directory)
     {
     }
 
     // Lista los usuarios registrados en el sistema.
-    public function index(): JsonResponse
+public function index(): JsonResponse
     {
         $users = User::query()
             ->orderBy('name')
@@ -27,7 +26,7 @@ class UserController extends ApiController
     }
 
     // Busca personas en LDAP y marca las que ya están registradas.
-    public function searchDirectory(Request $request): JsonResponse
+public function searchDirectory(Request $request): JsonResponse
     {
         $data = $request->validate([
             'q' => ['required', 'string', 'min:3', 'max:100'],
@@ -56,7 +55,7 @@ class UserController extends ApiController
     }
 
     // Crea un usuario con los datos reales que devuelve LDAP.
-    public function store(Request $request): JsonResponse
+public function store(Request $request): JsonResponse
     {
         $data = $request->validate([
             'ldap_username' => ['required', 'string', 'max:100'],
@@ -102,7 +101,7 @@ class UserController extends ApiController
     }
 
     // Asigna uno de los roles permitidos a un usuario.
-    public function updateRole(Request $request, User $user): JsonResponse
+public function updateRole(Request $request, User $user): JsonResponse
     {
         $data = $request->validate([
             'rol' => ['required', Rule::in(User::ROLES)],
@@ -116,19 +115,17 @@ class UserController extends ApiController
 
         return $this->success($this->present($user), 'Rol actualizado correctamente.');
     }
-
-    public function activate(Request $request, User $user): JsonResponse
+public function activate(Request $request, User $user): JsonResponse
     {
         return $this->setActive($request, $user, true, 'Usuario activado correctamente.');
     }
-
-    public function deactivate(Request $request, User $user): JsonResponse
+public function deactivate(Request $request, User $user): JsonResponse
     {
         return $this->setActive($request, $user, false, 'Usuario desactivado correctamente.');
     }
 
     // Eliminación lógica: conserva el historial de asignaciones.
-    public function destroy(Request $request, User $user): JsonResponse
+public function destroy(Request $request, User $user): JsonResponse
     {
         if ($request->user()->is($user)) {
             return $this->error('No puedes eliminar tu propia cuenta.', 422);
@@ -138,8 +135,7 @@ class UserController extends ApiController
 
         return $this->success([], 'Usuario eliminado correctamente.');
     }
-
-    private function setActive(Request $request, User $user, bool $active, string $message): JsonResponse
+private function setActive(Request $request, User $user, bool $active, string $message): JsonResponse
     {
         if ($request->user()->is($user)) {
             return $this->error('No puedes cambiar el estado de tu propia cuenta.', 422);
@@ -149,14 +145,13 @@ class UserController extends ApiController
 
         return $this->success($this->present($user), $message);
     }
-
-    private function present(User $user): array
+private function present(User $user): array
     {
         return $user->only(['id', 'name', 'ldap_username', 'email', 'is_active', 'rol']);
     }
 
     // Registra el detalle técnico y responde con un mensaje genérico.
-    private function directoryError(RuntimeException $e): JsonResponse
+private function directoryError(RuntimeException $e): JsonResponse
     {
         Log::error('Directorio LDAP: ' . $e->getMessage());
 

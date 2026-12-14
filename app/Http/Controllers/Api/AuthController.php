@@ -7,7 +7,6 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
-
 class AuthController extends ApiController
 {
     // Código LDAP que indica usuario o contraseña incorrectos.
@@ -17,7 +16,7 @@ class AuthController extends ApiController
     private const MSG_BAD_CREDENTIALS = 'Usuario o contraseña incorrectos.';
     private const MSG_SERVICE_DOWN = 'No pudimos conectar con el servicio de autenticación. Intenta de nuevo en unos minutos.';
     // Valida las credenciales LDAP e inicia la sesión.
-    public function login(Request $request): JsonResponse
+public function login(Request $request): JsonResponse
     {
         // El frontend debe enviar usuario y contraseña.
         $request->validate([
@@ -211,7 +210,7 @@ class AuthController extends ApiController
     }
 
     // Devuelve el usuario autenticado.
-    public function me(Request $request): JsonResponse
+public function me(Request $request): JsonResponse
     {
         return $this->success([
             'user' => $request->user(),
@@ -219,7 +218,7 @@ class AuthController extends ApiController
     }
 
     // Cierra la sesión del navegador.
-    public function logout(Request $request): JsonResponse
+public function logout(Request $request): JsonResponse
     {
         // Quitamos la autenticación de la sesión actual.
         Auth::guard('web')->logout();

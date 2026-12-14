@@ -3,15 +3,13 @@
 namespace App\Http\Requests\Equipment;
 
 use Illuminate\Foundation\Http\FormRequest;
-
 class StoreEquipmentRequest extends FormRequest
 {
-    public function authorize(): bool
+public function authorize(): bool
     {
         return true;
     }
-
-    public function rules(): array
+public function rules(): array
     {
         return [
             'client_id' => ['required', 'integer', 'exists:clients,id'],
@@ -20,8 +18,7 @@ class StoreEquipmentRequest extends FormRequest
             'status' => ['required', 'string', 'max:50'],
         ];
     }
-
-    public function messages(): array
+public function messages(): array
     {
         return [
             'client_id.required' => 'El cliente es obligatorio.',

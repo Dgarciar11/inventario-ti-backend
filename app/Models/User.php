@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Models;
 
 use Database\Factories\UserFactory;
@@ -25,8 +24,7 @@ class User extends Authenticatable
 
     // Roles permitidos en el sistema.
     public const ROLES = ['admin', 'tecnico', 'consulta'];
-
-    protected function casts(): array
+protected function casts(): array
     {
         return [
             'is_active' => 'boolean',
@@ -35,7 +33,7 @@ class User extends Authenticatable
     }
 
     // Solo un administrador activo puede gestionar usuarios.
-    public function isAdmin(): bool
+public function isAdmin(): bool
     {
         return $this->is_active && $this->rol === 'admin';
     }

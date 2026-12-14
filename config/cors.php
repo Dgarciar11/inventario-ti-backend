@@ -1,5 +1,4 @@
 <?php
-
 return [
 
     // Rutas donde se permite la comunicación con el frontend.

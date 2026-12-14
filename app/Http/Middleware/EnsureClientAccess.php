@@ -6,14 +6,12 @@ use App\Services\ClientAccessService;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-
 class EnsureClientAccess
 {
-    public function __construct(private ClientAccessService $access)
+public function __construct(private ClientAccessService $access)
     {
     }
-
-    public function handle(Request $request, Closure $next): Response
+public function handle(Request $request, Closure $next): Response
     {
         $user = $request -> user();
 

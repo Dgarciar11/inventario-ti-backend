@@ -1,5 +1,4 @@
 <?php
-
 // Modelo que Laravel usará para autenticar usuarios.
 use App\Models\User;
 

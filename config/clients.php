@@ -1,5 +1,4 @@
 <?php
-
 return[
     'items' => [
         ['id' => 1, 'nombre' => 'Amarilo', 'numero_identificacion' => '900123456-1'],

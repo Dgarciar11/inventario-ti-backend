@@ -3,11 +3,10 @@
 namespace App\Services;
 
 use RuntimeException;
-
 class LdapDirectoryService
 {
     // Busca personas por usuario, nombre o correo.
-    public function search(string $term): array
+public function search(string $term): array
     {
         $safe = ldap_escape($term, '', LDAP_ESCAPE_FILTER);
 
@@ -22,7 +21,7 @@ class LdapDirectoryService
     }
 
     // Busca una persona exacta por su usuario de red.
-    public function find(string $username): ?array
+public function find(string $username): ?array
     {
         $safe = ldap_escape($username, '', LDAP_ESCAPE_FILTER);
 
@@ -30,14 +29,13 @@ class LdapDirectoryService
     }
 
     // Solo personas con la cuenta habilitada en Active Directory.
-    private function baseFilter(string $match): string
+private function baseFilter(string $match): string
     {
         return '(&(objectCategory=person)(objectClass=user)'
             . '(!(userAccountControl:1.2.840.113556.1.4.803:=2))'
             . $match . ')';
     }
-
-    private function query(string $filter, int $limit): array
+private function query(string $filter, int $limit): array
     {
         $config = config('ldap.connections.' . config('ldap.default', 'default'), []);
 

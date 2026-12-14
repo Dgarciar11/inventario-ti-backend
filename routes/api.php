@@ -1,11 +1,11 @@
 <?php
-
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Middleware\EnsureAdmin;
 use App\Http\Middleware\EnsureUserIsActive;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ClientController;
+use App\Http\Controllers\UserClientController;
 
 // Ruta pública para iniciar sesión con LDAP.
 Route::post('/login', [AuthController::class, 'login'])
@@ -26,6 +26,10 @@ Route::middleware(['auth:sanctum', EnsureUserIsActive::class])->group(function (
         Route::patch('/users/{user}/activate', [UserController::class, 'activate']);
         Route::patch('/users/{user}/deactivate', [UserController::class, 'deactivate']);
         Route::delete('/users/{user}', [UserController::class, 'destroy']);
+        // Consultar los clientes asignados a un usuario.
+        Route::get('/users/{user}/clients', [UserClientController::class, 'show']);
+        // Reemplazar los clientes asignados a un usuario.
+        Route::put('/users/{user}/clients', [UserClientController::class, 'update']);
 
         // Búsqueda en el directorio, con límite de peticiones.
         Route::get('/directory/users', [UserController::class, 'searchDirectory'])

@@ -1,12 +1,10 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
-
 class Equipment extends Model
 {
     protected $fillable = [
@@ -28,7 +26,7 @@ class Equipment extends Model
     ];
 
     #[Override]
-    protected function casts(): array
+protected function casts(): array
     {
         return [
             'purchase_data' => 'date',
@@ -36,23 +34,19 @@ class Equipment extends Model
             'is_active' => 'boolean',
         ];
     }
-
-    public function client(): BelongsTo
+public function client(): BelongsTo
     {
         return $this -> belongsTo(Client::class);
     }
-
-    public function location(): BelongsTo
+public function location(): BelongsTo
     {
         return $this -> belongsTo(Location::class);
     }
-
-    public function area(): BelongsTo
+public function area(): BelongsTo
     {
         return $this -> belongsTo(Area::class);
     }
-
-    public function assigment(): HasMany
+public function assigment(): HasMany
     {
         return $this -> hasMany(EquipmentAssignment::class);
     }

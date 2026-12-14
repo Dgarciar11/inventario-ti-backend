@@ -1,11 +1,9 @@
 <?php
-
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Psy\Readline\Interactive\Renderer\Area;
-
 class EquipmentAssignment extends Model
 {
     protected $fillable = [
@@ -19,31 +17,26 @@ class EquipmentAssignment extends Model
         'returned_at',
         'notes',
     ];
-
-    protected function casts(): array
+protected function casts(): array
     {
         return[
             'assigned_at' => 'datetime',
             'returned_at' => 'datetime',
         ];
     }
-
-    public function equipment(): BelongsTo
+public function equipment(): BelongsTo
     {
         return $this -> belongsTo(Equipment::class);
     }
-
-    public function client(): BelongsTo
+public function client(): BelongsTo
     {
         return $this -> belongsTo(Client::class);
     }
-
-    public function location(): BelongsTo
+public function location(): BelongsTo
     {
         return $this -> belongsTo(Location::class);
     }
-
-    public function area(): BelongsTo
+public function area(): BelongsTo
     {
         return $this -> belongsTo(Area::class);
     }
