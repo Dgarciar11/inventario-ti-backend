@@ -22,10 +22,6 @@ protected function casts(): array
             'is_active' => 'boolean',
         ];
     }
-public function client(): BelongsTo
-    {
-        return $this -> belongsTo(Client::class);
-    }
 public function location(): BelongsTo
     {
         return $this -> belongsTo(Location::class);
