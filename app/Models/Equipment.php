@@ -1,10 +1,13 @@
 <?php
+
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Override;
+
 class Equipment extends Model
 {
     protected $fillable = [
@@ -12,11 +15,10 @@ class Equipment extends Model
         'location_id',
         'area_id',
         'current_responsible_employee_id',
-        'code',
+        'equipment_model_id',
+        'parent_equipment_id',
+        'asset_number',
         'name',
-        'type',
-        'brand',
-        'model',
         'serial_number',
         'status',
         'purchase_date',
@@ -26,28 +28,52 @@ class Equipment extends Model
     ];
 
     #[Override]
-protected function casts(): array
+    protected function casts(): array
     {
         return [
-            'purchase_data' => 'date',
+            'purchase_date' => 'date',
             'warranty_expires_at' => 'date',
             'is_active' => 'boolean',
         ];
     }
-public function client(): BelongsTo
+
+    // Filtro por cliente: Equipment::forClient($clientId)->get()
+    public function scopeForClient(Builder $query, int $clientId): Builder
     {
-        return $this -> belongsTo(Client::class);
+        return $query->where($this->getTable() . '.client_id', $clientId);
     }
-public function location(): BelongsTo
+
+    public function location(): BelongsTo
     {
-        return $this -> belongsTo(Location::class);
+        return $this->belongsTo(Location::class);
     }
-public function area(): BelongsTo
+
+    public function area(): BelongsTo
     {
-        return $this -> belongsTo(Area::class);
+        return $this->belongsTo(Area::class);
     }
-public function assigment(): HasMany
+
+    // Modelo del catálogo; de aquí salen la marca y el tipo.
+    public function equipmentModel(): BelongsTo
     {
-        return $this -> hasMany(EquipmentAssignment::class);
+        return $this->belongsTo(EquipmentModel::class);
+    }
+
+    // Equipo principal al que está conectado este accesorio.
+    public function parent(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'parent_equipment_id');
+    }
+
+    // Accesorios conectados a este equipo.
+    public function accessories(): HasMany
+    {
+        return $this->hasMany(self::class, 'parent_equipment_id');
+    }
+
+    // Antes se llamaba assigment() (con error de ortografía).
+    public function assignments(): HasMany
+    {
+        return $this->hasMany(EquipmentAssignment::class);
     }
 }
